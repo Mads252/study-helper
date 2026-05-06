@@ -15,12 +15,8 @@ class JSWriterTool(BaseTool):
     args_schema: Type[BaseModel] = JSWriterInput
 
     def _run(self, js_content: str) -> str:
-        output_dir = os.path.join(
-            os.path.dirname(__file__),
-            "..",
-            "..",
-            "output"
-        )
+        project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+        output_dir = os.path.join(project_root, "output")
 
         os.makedirs(output_dir, exist_ok=True)
         file_path = os.path.join(output_dir, "app.js")

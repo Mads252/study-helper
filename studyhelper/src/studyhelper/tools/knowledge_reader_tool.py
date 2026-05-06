@@ -15,12 +15,8 @@ class KnowledgeReaderTool(BaseTool):
     args_schema: Type[BaseModel] = KnowledgeReaderInput
 
     def _run(self, subject: str) -> str:
-        knowledge_dir = os.path.join(
-            os.path.dirname(__file__),
-            "..",
-            "..",
-            "knowledge"
-        )
+        project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+        knowledge_dir = os.path.join(project_root, "knowledge")
 
         file_path = os.path.join(knowledge_dir, f"{subject}.txt")
 

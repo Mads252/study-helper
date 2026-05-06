@@ -1,0 +1,260 @@
+/*****************************************************
+   LLM Flashcard Application – Core Stylesheet
+   -------------------------------------------------
+   This stylesheet matches the provided HTML markup,
+   uses CSS custom properties, BEM‑style naming (with
+   legacy `.card-face` support), and includes responsive
+   layout, flip animation, button states, and accessibility
+   helpers.
+*****************************************************/
+
+/* -------------------------------------------------
+   1. Custom Properties – colors, spacing, typography,
+      animation timings
+   ------------------------------------------------- */
+:root {
+  /* Color scheme – calm, high‑contrast, study‑friendly */
+  --color-primary:        #0066cc;   /* Action blue */
+  --color-primary-dark:   #004999;   /* Darker for active */
+  --color-primary-light:  #cce6ff;   /* Light for hover/focus */
+  --color-background:    #f5f8fb;   /* Page background */
+  --color-surface:        #ffffff;   /* Card surface */
+  --color-surface-shadow: rgba(0,0,0,0.15);
+  --color-text-primary:   #212529;   /* Main text */
+  --color-text-muted:     #6c757d;   /* Secondary text */
+  --color-success:        #28a745;   /* Answer background */
+  --color-info:           #17a2b8;   /* Flip button */
+
+  /* Spacing scale – multiples of 0.25rem */
+  --space-xxs: 0.125rem;  /* 2px */
+  --space-xs:  0.25rem;   /* 4px */
+  --space-sm:  0.5rem;    /* 8px */
+  --space-md:  1rem;      /* 16px */
+  --space-lg:  1.5rem;    /* 24px */
+  --space-xl:  2rem;      /* 32px */
+
+  /* Typography */
+  --font-family-sans: -apple-system, BlinkMacSystemFont,
+                      "Segoe UI", Roboto, "Helvetica Neue",
+                      Arial, sans-serif;
+  --font-size-base: 1rem;           /* 16px */
+  --font-size-lg:   1.125rem;       /* 18px */
+  --font-size-sm:   0.875rem;      /* 14px */
+  --line-height-base: 1.5;
+
+  /* Animation timings */
+  --anim-duration-fast:   0.2s;
+  --anim-duration-medium: 0.4s;
+  --anim-easing: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* -------------------------------------------------
+   2. Global resets & base styles
+   ------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* -------------------------------------------------
+   3. Layout – #flashcard-app container
+   ------------------------------------------------- */
+#flashcard-app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-lg);
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: var(--space-md);
+}
+header h1 {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+}
+header p {
+  margin: var(--space-xs) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* -------------------------------------------------
+   4. Flashcard component
+   ------------------------------------------------- */
+.flashcard {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  height: 300px;
+  perspective: 1000px;               /* 3D space for flip */
+  margin-bottom: var(--space-lg);
+}
+
+/* Shared face styles (BEM & legacy) */
+.flashcard__face,
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.5rem;
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+  box-shadow: 0 4px 12px var(--color-surface-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  overflow-y: auto;
+  font-size: var(--font-size-base);
+  line-height: 1.4;
+  text-align: left;
+  word-wrap: break-word;
+  transition: transform var(--anim-duration-medium) var(--anim-easing);
+}
+
+/* Front side */
+.flashcard__face--front,
+.card-face.front { background-color: #f9f9f9; }
+
+/* Back side */
+.flashcard__face--back,
+.card-face.back {
+  background-color: #e9f9e9;
+  transform: rotateY(180deg);
+}
+
+/* Flip state – supports .flipped and .is-flipped classes */
+.flashcard.flipped .card-face.front,
+.flashcard.is-flipped .card-face.front,
+.flashcard.flipped .flashcard__face--front,
+.flashcard.is-flipped .flashcard__face--front {
+  transform: rotateY(180deg);
+}
+.flashcard.flipped .card-face.back,
+.flashcard.is-flipped .card-face.back,
+.flashcard.flipped .flashcard__face--back,
+.flashcard.is-flipped .flashcard__face--back {
+  transform: rotateY(0deg);
+}
+
+/* -------------------------------------------------
+   5. Progress counter & title area
+   ------------------------------------------------- */
+#progress {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-md);
+}
+
+/* -------------------------------------------------
+   6. Navigation controls (buttons)
+   ------------------------------------------------- */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  justify-content: center;
+}
+nav button {
+  background-color: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: 0.25rem;
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: background-color var(--anim-duration-fast) var(--anim-easing),
+              transform var(--anim-duration-fast) var(--anim-easing);
+  min-width: 80px;
+}
+nav button:hover,
+nav button:focus-visible {
+  background-color: var(--color-primary-light);
+  outline: none;
+}
+nav button:active {
+  background-color: var(--color-primary-dark);
+  transform: translateY(1px);
+}
+
+/* Specific button – Flip */
+#flip-btn {
+  background-color: var(--color-info);
+}
+#flip-btn:hover { background-color: #b8e5f0; }
+#flip-btn:active { background-color: var(--color-primary-dark); }
+
+/* -------------------------------------------------
+   7. Responsive breakpoints
+   ------------------------------------------------- */
+/* Tablet – 600px to 1023px */
+@media (min-width: 600px) {
+  #flashcard-app { padding: var(--space-xl); }
+  .flashcard { height: 340px; }
+  nav button {
+    font-size: var(--font-size-base);
+    min-width: 96px;
+  }
+}
+
+/* Desktop – 1024px and up */
+@media (min-width: 1024px) {
+  header h1 { font-size: 1.5rem; }
+  .flashcard {
+    max-width: 560px;
+    height: 380px;
+  }
+  nav { gap: var(--space-md); }
+  nav button {
+    font-size: var(--font-size-base);
+    padding: var(--space-sm) var(--space-lg);
+  }
+}
+
+/* -------------------------------------------------
+   8. Accessibility helpers
+   ------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 2px;
+}
+
+/* Hide elements with the hidden attribute (both naming systems) */
+.flashcard__face[hidden],
+.card-face[hidden] { display: none !important; }
+
+/* -------------------------------------------------
+   9. Utility classes (optional)
+   ------------------------------------------------- */
+.u-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
