@@ -1,63 +1,84 @@
-from crewai import Agent, Crew, Process, Task
+from crewai import Agent, Crew, Process, Task, LLM
 from crewai.project import CrewBase, agent, crew, task
 from crewai.agents.agent_builder.base_agent import BaseAgent
-# If you want to run a snippet of code before or after the crew starts,
-# you can use the @before_kickoff and @after_kickoff decorators
-# https://docs.crewai.com/concepts/crews#example-crew-class-with-decorators
+from studyhelper.tools.knowledge_reader_tool import KnowledgeReaderTool
+from studyhelper.tools.html_writer_tool import HTMLWriterTool
+from studyhelper.tools.css_writer_tool import CSSWriterTool
+from studyhelper.tools.js_writer_tool import JSWriterTool
+
 
 @CrewBase
 class Studyhelper():
-    """Studyhelper crew"""
+    """Study Helper Crew - Generates interactive flashcard study materials"""
 
     agents: list[BaseAgent]
     tasks: list[Task]
 
-    # Learn more about YAML configuration files here:
-    # Agents: https://docs.crewai.com/concepts/agents#yaml-configuration-recommended
-    # Tasks: https://docs.crewai.com/concepts/tasks#yaml-configuration-recommended
-    
-    # If you would like to add tools to your agents, you can learn more about it here:
-    # https://docs.crewai.com/concepts/agents#agent-tools
+    # Ollama LLM configuration
+    def _get_ollama_llm(self) -> LLM:
+        return LLM(
+            model="ollama/gpt-oss:120b-cloud",
+            base_url="http://localhost:11434"
+        )
+
     @agent
-    def researcher(self) -> Agent:
+    def frontend_developer(self) -> Agent:
         return Agent(
-            config=self.agents_config['researcher'], # type: ignore[index]
+            config=self.agents_config['frontend_developer'],
+            tools=[KnowledgeReaderTool()],
+            llm=self._get_ollama_llm(),
             verbose=True
         )
 
     @agent
-    def reporting_analyst(self) -> Agent:
+    def stylist_designer(self) -> Agent:
         return Agent(
-            config=self.agents_config['reporting_analyst'], # type: ignore[index]
+            config=self.agents_config['stylist_designer'],
+            tools=[CSSWriterTool()],
+            llm=self._get_ollama_llm(),
             verbose=True
         )
 
-    # To learn more about structured task outputs,
-    # task dependencies, and task callbacks, check out the documentation:
-    # https://docs.crewai.com/concepts/tasks#overview-of-a-task
-    @task
-    def research_task(self) -> Task:
-        return Task(
-            config=self.tasks_config['research_task'], # type: ignore[index]
+    @agent
+    def backend_developer(self) -> Agent:
+        return Agent(
+            config=self.agents_config['backend_developer'],
+            tools=[JSWriterTool()],
+            llm=self._get_ollama_llm(),
+            verbose=True
         )
 
     @task
-    def reporting_task(self) -> Task:
+    def generate_html_task(self) -> Task:
         return Task(
-            config=self.tasks_config['reporting_task'], # type: ignore[index]
-            output_file='report.md'
+            config=self.tasks_config['generate_html_task'],
+            agent=self.frontend_developer(),
+            output_file='output/index.html'
+        )
+
+    @task
+    def generate_css_task(self) -> Task:
+        return Task(
+            config=self.tasks_config['generate_css_task'],
+            agent=self.stylist_designer(),
+            output_file='output/styles.css'
+        )
+
+    @task
+    def generate_javascript_task(self) -> Task:
+        return Task(
+            config=self.tasks_config['generate_javascript_task'],
+            agent=self.backend_developer(),
+            output_file='output/app.js'
         )
 
     @crew
     def crew(self) -> Crew:
-        """Creates the Studyhelper crew"""
-        # To learn how to add knowledge sources to your crew, check out the documentation:
-        # https://docs.crewai.com/concepts/knowledge#what-is-knowledge
-
+        """Creates the Study Helper crew for generating flashcard materials"""
         return Crew(
-            agents=self.agents, # Automatically created by the @agent decorator
-            tasks=self.tasks, # Automatically created by the @task decorator
+            agents=self.agents,
+            tasks=self.tasks,
             process=Process.sequential,
             verbose=True,
-            # process=Process.hierarchical, # In case you wanna use that instead https://docs.crewai.com/how-to/Hierarchical/
         )
+

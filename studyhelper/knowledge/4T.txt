@@ -1,0 +1,128 @@
+LECTURE: The 4 Ts Framework for Prompt Engineering
+
+The 4 Ts framework provides a structured approach to designing effective prompts for language models. Each "T" represents a critical dimension that shapes how an AI responds.
+
+---
+
+TRAITS (The First T)
+Definition: The character, personality, and expertise identity of the AI
+Purpose: Establishes who the AI is and what capabilities it should demonstrate
+
+Examples:
+- "You are a senior software engineer with 15 years of experience"
+- "You are a professional copywriter specializing in marketing"
+- "You are a compassionate customer service representative"
+- "You are a research scientist specializing in quantum physics"
+
+Why It Matters:
+- Defines the AI's perspective and knowledge level
+- Influences tone, depth, and technical complexity
+- Helps model respond at appropriate expertise level
+- Creates consistency in AI behavior
+
+Implementation Tips:
+- Be specific about experience level and specialty
+- Match traits to the task requirements
+- Use traits to set implicit constraints (e.g., "beginner-friendly" vs "advanced")
+- Consider audience expectations of the AI persona
+
+---
+
+TASK (The Second T)
+Definition: The specific work, action, or deliverable the AI must complete
+Purpose: Clarifies what the AI needs to do and what success looks like
+
+Examples:
+- "Generate 5 multiple-choice questions about machine learning"
+- "Write a professional email responding to a customer complaint"
+- "Create a lesson plan for teaching Python basics"
+- "Summarize the following document in 200 words"
+
+Why It Matters:
+- Provides clear direction and expected output
+- Prevents ambiguous or off-topic responses
+- Enables measurement of success
+- Focuses AI effort on specific deliverables
+
+Implementation Tips:
+- Use action verbs (generate, write, create, analyze, summarize)
+- Specify quantity and format of output
+- Include constraints (word count, format, structure)
+- Break complex tasks into subtasks
+
+---
+
+TONE (The Third T)
+Definition: The style, manner, and emotional quality of communication
+Purpose: Controls how the AI presents information and interacts with the reader
+
+Examples:
+- Professional and formal: "Please provide a comprehensive analysis..."
+- Casual and friendly: "Let me break this down in super simple terms..."
+- Educational and clear: "Think of it like this..."
+- Technical and precise: "Implement the following algorithm with O(n) complexity..."
+
+Why It Matters:
+- Matches output to audience expectations
+- Sets emotional resonance (empathetic, authoritative, conversational)
+- Affects comprehension and engagement
+- Ensures brand/context consistency
+
+Implementation Tips:
+- Match tone to audience (students vs executives vs experts)
+- Be specific about emotional quality (warm, stern, playful, serious)
+- Consider whether output is internal or public
+- Maintain tone consistency throughout response
+
+---
+
+TARGET (The Fourth T)
+Definition: The intended audience, user group, or end-user of the content
+Purpose: Tailors the content to who will receive and use it
+
+Examples:
+- "For a 10-year-old beginner": Use simple language, concrete examples
+- "For a team of engineers": Use technical terms, assume domain knowledge
+- "For executives": Focus on ROI and business impact, avoid jargon
+- "For ESL learners": Use simpler vocabulary, clearer sentence structure
+
+Why It Matters:
+- Enables age-appropriate and skill-level appropriate content
+- Influences vocabulary, examples, and depth
+- Ensures content is actually useful to the intended audience
+- Increases relevance and engagement
+
+Implementation Tips:
+- Define audience explicitly (age, expertise, context, role)
+- Consider background knowledge and experience
+- Tailor examples to audience context
+- Match technical depth to audience capability
+- Account for cultural or language considerations
+
+---
+
+BRINGING IT ALL TOGETHER: A Complete Example
+
+WITHOUT 4 Ts:
+"Explain machine learning"
+(Result: Vague, unclear scope, mismatched complexity)
+
+WITH 4 Ts:
+[TRAITS] "You are a patient computer science educator"
+[TASK] "Write a 300-word introduction to machine learning"
+[TONE] "Clear, engaging, and encouraging - avoid overwhelming with jargon"
+[TARGET] "For high school students (ages 14-18) with no programming experience"
+
+Result: Perfectly tailored explanation that hits all the right notes!
+
+---
+
+PRACTICAL APPLICATIONS IN STUDY MATERIALS
+
+When creating flashcards and study content:
+1. TRAITS: Set the AI as an expert teacher in the subject
+2. TASK: Generate specific flashcard content (Q&A pairs)
+3. TONE: Educational but accessible, encouraging
+4. TARGET: Study materials for exam preparation
+
+This framework ensures generated study materials are effective, appropriately pitched, and actually useful for learners.

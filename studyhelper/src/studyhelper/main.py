@@ -15,11 +15,12 @@ warnings.filterwarnings("ignore", category=SyntaxWarning, module="pysbd")
 
 def run():
     """
-    Run the crew.
+    Run the crew to generate flashcard study materials.
     """
     inputs = {
-        'topic': 'AI LLMs',
-        'current_year': str(datetime.now().year)
+        'subject': 'LLM',
+        'num_questions': '10',
+        'difficulty': 'medium'
     }
 
     try:
@@ -33,8 +34,9 @@ def train():
     Train the crew for a given number of iterations.
     """
     inputs = {
-        "topic": "AI LLMs",
-        'current_year': str(datetime.now().year)
+        "subject": "LLM",
+        'num_questions': '10',
+        'difficulty': 'medium'
     }
     try:
         Studyhelper().crew().train(n_iterations=int(sys.argv[1]), filename=sys.argv[2], inputs=inputs)
@@ -57,8 +59,9 @@ def test():
     Test the crew execution and returns the results.
     """
     inputs = {
-        "topic": "AI LLMs",
-        "current_year": str(datetime.now().year)
+        "subject": "LLM",
+        "num_questions": "10",
+        "difficulty": "medium"
     }
 
     try:
@@ -83,8 +86,9 @@ def run_with_trigger():
 
     inputs = {
         "crewai_trigger_payload": trigger_payload,
-        "topic": "",
-        "current_year": ""
+        "subject": trigger_payload.get("subject", "LLM"),
+        "num_questions": str(trigger_payload.get("num_questions", 10)),
+        "difficulty": trigger_payload.get("difficulty", "medium")
     }
 
     try:

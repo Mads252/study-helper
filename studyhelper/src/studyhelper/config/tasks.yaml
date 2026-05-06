@@ -1,17 +1,103 @@
-research_task:
+generate_html_task:
   description: >
-    Conduct a thorough research about {topic}
-    Make sure you find any interesting and relevant information given
-    the current year is {current_year}.
-  expected_output: >
-    A list with 10 bullet points of the most relevant information about {topic}
-  agent: researcher
+    [TRAITS] You are an expert HTML developer specializing in educational interfaces.
 
-reporting_task:
-  description: >
-    Review the context you got and expand each topic into a full section for a report.
-    Make sure the report is detailed and contains any and all relevant information.
+    [TASK] Generate a complete, semantic HTML5 structure for an interactive flashcard application
+    for studying {subject}. The flashcard application should:
+    1. Display flashcards with a front (question) and back (answer) layout
+    2. Include navigation buttons (next, previous, restart)
+    3. Track and display current card number and total cards
+    4. Include a title section displaying the subject and difficulty level
+    5. Have a card counter showing progress
+
+    Use the knowledge base provided about {subject} to create {num_questions} flashcard questions and answers.
+    Generate flashcard content at {difficulty} difficulty level.
+
+    [TONE] Write clean, semantic, professional HTML with proper document structure.
+    Use meaningful class names and IDs that make styling and JavaScript interaction straightforward.
+    Include comments only for non-obvious markup structures.
+
+    [TARGET] The output is for students preparing for exams. The HTML should be accessible,
+    easy to navigate, and support interactive learning. Ensure the structure works well for both
+    desktop and mobile devices.
   expected_output: >
-    A fully fledged report with the main topics, each with a full section of information.
-    Formatted as markdown without '```'
-  agent: reporting_analyst
+    A complete HTML file with:
+    - Proper DOCTYPE and semantic HTML5 structure
+    - Head section with meta tags, title, and style placeholder
+    - Body with flashcard container, card display, navigation buttons, and progress counter
+    - {num_questions} flashcard data embedded as data attributes or script objects
+    - Accessible markup with proper ARIA labels and semantic tags
+    - Ready for CSS and JavaScript integration
+  agent: frontend_developer
+  output_file: output/index.html
+
+generate_css_task:
+  description: >
+    [TRAITS] You are an expert CSS designer with a passion for creating beautiful, responsive interfaces.
+
+    [TASK] Create a complete CSS stylesheet for the flashcard application. The stylesheet should:
+    1. Style the flashcard with flip animation and shadow effects
+    2. Create responsive layout that works on mobile, tablet, and desktop
+    3. Style navigation buttons with hover and active states
+    4. Style the progress counter and title section
+    5. Implement a color scheme suitable for studying ({subject})
+    6. Add smooth transitions and animations for flipping cards
+    7. Ensure proper spacing, typography, and visual hierarchy
+
+    [TONE] Write organized, DRY CSS with:
+    - CSS custom properties (variables) for colors and spacing
+    - Clear selectors following BEM or similar naming conventions
+    - Comments explaining complex animations or responsive breakpoints
+    - Efficient selectors optimized for browser performance
+
+    [TARGET] Create a visually appealing interface for exam-focused learners. The design should:
+    - Feel modern and professional
+    - Support focus and concentration (minimal distractions)
+    - Have good contrast for readability
+    - Be engaging but not overwhelming
+  expected_output: >
+    A complete CSS file with:
+    - CSS custom properties for colors, spacing, and animation timing
+    - Complete styling for all HTML elements from the generated HTML
+    - Responsive design with media queries for mobile/tablet/desktop
+    - Card flip animation using CSS transforms
+    - Button hover and active states
+    - Proper typography and spacing hierarchy
+    - Comments explaining complex selectors or animations
+  agent: stylist_designer
+  output_file: output/styles.css
+
+generate_javascript_task:
+  description: >
+    [TRAITS] You are an expert JavaScript developer who builds smooth, responsive interactions.
+
+    [TASK] Create the JavaScript functionality for the flashcard application:
+    1. Implement card flipping on click with smooth animation
+    2. Handle navigation between cards (next/previous buttons)
+    3. Track and update the progress counter
+    4. Implement restart button to reset to first card
+    5. Add keyboard support (arrow keys for navigation, spacebar to flip)
+    6. Persist user progress in localStorage (optional but recommended)
+    7. Handle edge cases (first/last card, rapid clicks)
+
+    [TONE] Write production-ready JavaScript with:
+    - Clear variable and function names
+    - Proper event delegation and listener management
+    - Comments explaining complex logic
+    - No external dependencies (vanilla JavaScript)
+    - Proper error handling
+
+    [TARGET] Create an intuitive, responsive interface for students studying for exams.
+    The interaction should feel smooth and natural, encouraging repeated practice.
+    Performance is key - animations should be fluid without jank.
+  expected_output: >
+    A complete JavaScript file with:
+    - Initialization code to set up the flashcard application
+    - Card flip functionality with animation tracking
+    - Navigation functionality (next, previous, restart buttons)
+    - Progress tracking and counter updates
+    - Keyboard event handling (arrow keys, spacebar)
+    - localStorage implementation for progress persistence
+    - Proper event listener cleanup to prevent memory leaks
+    - Comments explaining complex functions and logic
+  agent: backend_developer

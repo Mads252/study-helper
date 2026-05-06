@@ -1,0 +1,61 @@
+LECTURE: Retrieval-Augmented Generation (RAG)
+
+DEFINITION:
+Retrieval-Augmented Generation (RAG) is a machine learning architecture that combines a retriever and a generator to improve the quality and accuracy of text generation tasks. It enhances language models by providing them with relevant external knowledge.
+
+CORE COMPONENTS:
+
+1. Retriever Module
+   - Searches a knowledge base or document corpus
+   - Retrieves relevant documents/passages based on query
+   - Common implementations: BM25, Dense retrieval (embeddings)
+   - Returns top-k most relevant documents
+
+2. Generator Module (Language Model)
+   - Takes the query and retrieved documents as context
+   - Generates fluent, accurate responses
+   - Can be fine-tuned or prompted effectively
+   - Produces final output text
+
+WORKFLOW:
+1. User submits a query
+2. Retriever searches knowledge base and returns top-k relevant documents
+3. Retrieved documents are formatted and passed to the generator as context
+4. Generator produces response using both query and retrieved context
+5. Final answer combines knowledge from documents with language generation
+
+ADVANTAGES:
+- Reduces hallucinations by grounding responses in actual documents
+- Allows use of up-to-date or domain-specific information
+- More factually accurate than pure language models
+- Reduces computational cost by combining retrieval + generation
+- Enables knowledge updating without retraining model
+
+USE CASES:
+- Question-answering systems
+- Document summarization with source tracking
+- Customer support and FAQ systems
+- Domain-specific knowledge applications
+- Medical/legal document analysis
+- Enterprise knowledge management
+
+POPULAR IMPLEMENTATIONS:
+- LangChain: Framework for building RAG applications
+- Retrieval-based approaches: BM25, DPR, ColBERT
+- Embedding-based approaches: FAISS, Pinecone, Weaviate
+- Large Language Models: GPT-4 with retrieval, Claude with context
+
+CHALLENGES:
+- Quality of retrieval impacts generation quality
+- Context window limitations
+- Handling ambiguous or complex queries
+- Maintaining consistency across retrieved documents
+- Computational overhead of retrieval step
+
+BEST PRACTICES:
+1. Preprocess and chunk documents appropriately
+2. Use high-quality retrieval models
+3. Implement effective ranking/filtering
+4. Handle edge cases and empty retrievals
+5. Monitor and evaluate retrieval quality
+6. Iterate on prompt engineering with context
